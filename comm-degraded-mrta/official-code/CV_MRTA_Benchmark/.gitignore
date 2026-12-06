@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# User-generated campaign output
+outputs/
+runs/
+
+# IDE and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# MATLAB transient state and editable binaries
+*.asv
+*.fig
+slprj/
+
+# Historical campaign debris must not enter this publication repository
+archive_private/
+reruns/
+tmp/
+**/raw/
+**/traces/
+**/state/
+**/logs/
+**/quarantine_*/
+**/superseded_*/

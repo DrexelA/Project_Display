@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Release records are checksum-addressed and must retain their exact bytes.
+results/** -text
+communication_tables/*.csv -text
+scenarios/** -text
+experiments/cv_preallocation_convergence_v2/scenarios/** -text
+extended_results/**/*.csv -text
+extended_results/manifest.json -text
+
+*.pdf binary
+*.gz binary
+*.png binary
+*.jpg binary
+*.jpeg binary

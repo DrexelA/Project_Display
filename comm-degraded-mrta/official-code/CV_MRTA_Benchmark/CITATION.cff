@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the software and the accompanying paper."
+title: "CV MRTA Benchmark"
+type: software
+version: 1.1.0
+date-released: 2026-10-17
+authors:
+  - family-names: Lott
+    given-names: James
+  - family-names: Honary
+    given-names: Vahraz
+repository-code: "https://github.com/jlott22/CV_MRTA_Benchmark"
+abstract: >-
+  A reproducible Collaborative Visit benchmark for six decentralized
+  multi-robot task-allocation algorithms under ideal and degraded
+  communication, including objective-specific online configurations,
+  asynchronous execution, standardized static pre-allocation, computation
+  measurements, and scale sensitivity.
+preferred-citation:
+  type: article
+  title: "Decentralized Multi-Robot Task Allocation Under Degraded Communication: A Benchmark of Performance, Reliability, and Computation"
+  authors:
+    - family-names: Lott
+      given-names: James
+    - family-names: Honary
+      given-names: Vahraz
+  year: 2026
