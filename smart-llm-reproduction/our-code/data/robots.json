@@ -1,0 +1,55 @@
+{
+  "rooms": ["living", "kitchen", "bedroom", "study", "balcony", "dining"],
+  "robot_types": {
+    "quadruped": {
+      "can_fly": false,
+      "skills": ["goto", "grab", "put", "open", "close", "switch"]
+    },
+    "uav": {
+      "can_fly": true,
+      "skills": ["goto", "grab", "put"]
+    },
+    "manipulator": {
+      "can_fly": false,
+      "skills": ["grab", "put", "open", "close", "switch", "precision_place"]
+    }
+  },
+  "robots": [
+    {
+      "name": "dog_fast",
+      "type": "quadruped",
+      "speed": 1.0,
+      "payload": 2.0,
+      "max_floor": 3,
+      "rooms": ["living", "kitchen", "bedroom", "study", "balcony", "dining"],
+      "skills": ["goto", "grab", "put", "open", "close", "switch"]
+    },
+    {
+      "name": "dog_strong",
+      "type": "quadruped",
+      "speed": 0.6,
+      "payload": 8.0,
+      "max_floor": 3,
+      "rooms": ["living", "kitchen", "bedroom", "study", "balcony", "dining"],
+      "skills": ["goto", "grab", "put", "open", "close", "switch"]
+    },
+    {
+      "name": "drone",
+      "type": "uav",
+      "speed": 1.5,
+      "payload": 1.0,
+      "max_floor": 9,
+      "rooms": ["living", "kitchen", "bedroom", "study", "balcony", "dining"],
+      "skills": ["goto", "grab", "put"]
+    },
+    {
+      "name": "arm_dining",
+      "type": "manipulator",
+      "speed": 0.0,
+      "payload": 3.0,
+      "max_floor": 9,
+      "rooms": ["dining"],
+      "skills": ["grab", "put", "open", "close", "switch", "precision_place"]
+    }
+  ]
+}

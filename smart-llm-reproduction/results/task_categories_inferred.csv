@@ -1,0 +1,37 @@
+floor_plan,line,task,robot_ids,category_inferred,basis
+15,1,Make the kitchen dark,1,Elemental,单机
+15,2,Put apple in fridge and switch off the light,"1,2,3",Simple,多机同构(技能+载重全同)
+15,3,"Slice the lettuce, trash the mug and switch off the light","8,6,5",Compound?,"异构(仅载重不同,技能全)"
+15,4,Cook the potato and put it in the Fridge,"9,10",Compound?,"异构(仅载重不同,技能全)"
+15,5,Microwave a plate containg a egg and a tomato,"23,24,25,26",Complex?,异构(含技能受限机)
+15,6,put mug in the coffee machine and switch on the coffee machine,"25,27,24",Complex?,异构(含技能受限机)
+201,1,Put the watch and Keychain inside the drawer,"2,3,5",Compound?,"异构(仅载重不同,技能全)"
+201,2,Pick up the Pillow,"8,7,5,10",Compound?,"异构(仅载重不同,技能全)"
+201,3,Put the Box on the sofa and the bowl in the box,"8,5",Compound?,"异构(仅载重不同,技能全)"
+201,4,Put the vase on the dining table and open the book,"25,23",Complex?,异构(含技能受限机)
+201,5,Open the Laptop and Turn it ON. ,"24,25,23",Complex?,异构(含技能受限机)
+209,1,Turn off floor lamp,"1,2",Simple,多机同构(技能+载重全同)
+209,2,Break a vase and Turn on TV,"2,3,4",Simple,多机同构(技能+载重全同)
+209,3,Put the watch in the box and watering can on the coffeetable,"6,7",Compound?,"异构(仅载重不同,技能全)"
+209,4,Trash the book and newspaper,"8,9,10,28",Compound?,"异构(仅载重不同,技能全)"
+209,5,Put the vase on the sofa,"8,28",Compound?,"异构(仅载重不同,技能全)"
+21,1,Put mug in coffee machine,1,Elemental,单机
+21,2,Chill the apple and wash the knife,"1,2",Simple,多机同构(技能+载重全同)
+21,3,Put two vegetables in the fridge parallely,"19,24,17,27",Complex?,异构(含技能受限机)
+21,4,Wash the fork and put it in the bowl,"27,24,25",Complex?,异构(含技能受限机)
+21,5,Toast a slice of the breadloaf,"24,25,26",Complex?,异构(含技能受限机)
+21,6,Slice apple and throw it in the trash,"26,25,27",Complex?,异构(含技能受限机)
+303,1,Turn on the laptop,3,Elemental,单机
+303,2,Put the baseballbat and tennis racket on the bed,"1,2",Simple,多机同构(技能+载重全同)
+303,3,Put the book in the box and Turn on the mobile phone,"1,2,3,4",Simple,多机同构(技能+载重全同)
+303,4,Open a book in a well lit room,"27,23,24",Complex?,异构(含技能受限机)
+303,5,Break the Cellphone and Close the blinds,"23,15,26",Complex?,异构(含技能受限机)
+303,6,Place the laptop on the bed,"9,8,7",Compound?,"异构(仅载重不同,技能全)"
+414,1,Fill water in the BathTub,1,Elemental,单机
+414,2,Throw the cloth in trash and Fill water in the BathTub,1,Elemental,单机
+414,3,Place the Bar of soap in the sink first and then place dishsponge in the sink,"1,2,3",Simple,多机同构(技能+载重全同)
+414,4,Put plunger in cabinet and Turn off the light,"24,25",Complex?,异构(含技能受限机)
+414,5,Turn on Sink faucet and put toilet paper in the trash,"23,24,25,26",Complex?,异构(含技能受限机)
+6,1,Slice the tomato,"2,3,4",Simple,多机同构(技能+载重全同)
+6,2,Wash the lettuce and place lettuce on the Countertop,"13,25,15",Complex?,异构(含技能受限机)
+6,3,Throw the Spatula in the trash,"27,25",Complex?,异构(含技能受限机)

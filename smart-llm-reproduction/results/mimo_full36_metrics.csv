@@ -1,0 +1,37 @@
+command,task,floor_plan,SR,TC,GCR,Exec,RU,exit_code,duration_s,note
+Break_a_vase_and_Turn_on_TV_plans_12-05-2026-16-18-36,Break a vase and Turn on TV,209,0,0,0.5,1.0,1,0,28,
+Chill_the_apple_and_wash_the_knife_plans_12-05-2026-16-15-49,Chill the apple and wash the knife,21,1,1,1.0,0.8,1,0,58,
+Make_the_kitchen_dark_plans_12-05-2026-16-13-54,Make the kitchen dark,15,1,1,1.0,1.0,1,0,21,
+Microwave_a_plate_containg_a_egg_and_a_tomato_plans_12-05-2026-16-13-54,Microwave a plate containg a egg and a tomato,15,0,0,2.0,0.75,1,0,165,
+Open_a_book_in_a_well_lit_room_plans_12-05-2026-16-19-54,Open a book in a well lit room,303,0,1,1.0,0.5,0,0,28,
+Open_the_Laptop_and_Turn_it_ON.__plans_12-05-2026-16-17-10,Open the Laptop and Turn it ON.,201,1,1,1.0,1.0,1,0,52,
+Pick_up_the_Pillow_plans_12-05-2026-16-17-10,Pick up the Pillow,201,1,1,1.0,1.0,1,0,33,
+Put_mug_in_coffee_machine_plans_12-05-2026-16-15-49,Put mug in coffee machine,21,1,1,1.0,1.0,1,0,23,
+Put_plunger_in_cabinet_and_Turn_off_the_light_plans_12-05-2026-16-21-06,Put plunger in cabinet and Turn off the light,414,0,0,0.5,1.0,0,0,21,
+Put_the_book_in_the_box_and_Turn_on_the_mobile_phone_plans_12-05-2026-16-19-54,Put the book in the box and Turn on the mobile phone,303,0,0,0.5,1.0,1,0,204,
+Put_the_vase_on_the_dining_table_and_open_the_book_plans_12-05-2026-16-17-10,Put the vase on the dining table and open the book,201,0,0,0.5,1.0,1,0,50,
+Put_the_watch_and_Keychain_inside_the_drawer_plans_12-05-2026-16-17-10,Put the watch and Keychain inside the drawer,201,1,1,1.0,0.875,1,0,111,
+"Slice_the_lettuce,_trash_the_mug_and_switch_off_the_light_plans_12-05-2026-16-13-54","Slice the lettuce, trash the mug and switch off the light",15,1,1,1.0,1.0,1,0,96,
+Slice_the_tomato_plans_12-05-2026-16-12-00,Slice the tomato,6,1,1,1.0,1.0,1,0,453,
+Trash_the_book_and_newspaper_plans_12-05-2026-16-18-36,Trash the book and newspaper,209,0,0,0.0,1.0,1,0,457,
+Turn_on_Sink_faucet_and_put_toilet_paper_in_the_trash_plans_12-05-2026-16-21-06,Turn on Sink faucet and put toilet paper in the trash,414,0,0,0.0,1.0,1,0,118,
+Wash_the_fork_and_put_it_in_the_bowl_plans_12-05-2026-16-15-49,Wash the fork and put it in the bowl,21,0,1,1.0,1.0,0,0,91,
+Break_the_Cellphone_and_Close_the_blinds_plans_12-05-2026-16-19-54,Break the Cellphone and Close the blinds,303,0,0,0.5,0.0,1,0,177,
+Cook_the_potato_and_put_it_in_the_Fridge_plans_12-05-2026-16-13-54,Cook the potato and put it in the Fridge,15,0,0,0.5,0.8947368421052632,0,0,192,
+Fill_water_in_the_BathTub_plans_12-05-2026-16-21-06,Fill water in the BathTub,414,1,1,1,1.0,1,0,31,
+Place_the_Bar_of_soap_in_the_sink_first_and_then_place_dishsponge_in_the_sink_plans_12-05-2026-16-21-06,Place the Bar of soap in the sink first and then place dishsponge in the sink,414,0,1,1.0,1.0,0,0,38,
+Place_the_laptop_on_the_bed_plans_12-05-2026-16-19-54,Place the laptop on the bed,303,1,1,1.0,1.0,1,0,294,
+Put_the_baseballbat_and_tennis_racket_on_the_bed_plans_12-05-2026-16-19-54,Put the baseballbat and tennis racket on the bed,303,,,,,,0,193,真实失败: 规划无有效执行(ZeroDivision)
+Put_the_watch_in_the_box_and_watering_can_on_the_coffeetable_plans_12-05-2026-16-18-36,Put the watch in the box and watering can on the coffeetable,209,0,0,0.5,1.0,1,0,62,
+Put_two_vegetables_in_the_fridge_parallely_plans_12-05-2026-16-15-49,Put two vegetables in the fridge parallely,21,0,1,1.0,1.0,0,0,59,
+Slice_apple_and_throw_it_in_the_trash_plans_12-05-2026-16-15-49,Slice apple and throw it in the trash,21,,,,,,0,45,剔除: 官方数据字段缺失; 执行亦失败
+Throw_the_Spatula_in_the_trash_plans_12-05-2026-16-12-00,Throw the Spatula in the trash,6,,,,,,0,31,真实失败: 生成代码API签名错误(ThrowObject多参)
+Throw_the_cloth_in_trash_and_Fill_water_in_the_BathTub_plans_12-05-2026-16-21-06,Throw the cloth in trash and Fill water in the BathTub,414,0,0,0.0,1.0,0,0,43,
+Toast_a_slice_of_the_breadloaf_plans_12-05-2026-16-15-49,Toast a slice of the breadloaf,21,,,,,,-9,600,真实失败: GoToObject死循环两轮超时
+Turn_off_floor_lamp_plans_12-05-2026-16-18-36,Turn off floor lamp,209,1,1,1,1.0,1,0,35,
+Turn_on_the_laptop_plans_12-05-2026-16-19-54,Turn on the laptop,303,,,,,,-9,600,真实失败: agent_id越界/超时(官方编号映射缺陷)
+Wash_the_lettuce_and_place_lettuce_on_the_Countertop_plans_12-05-2026-16-12-00,Wash the lettuce and place lettuce on the Countertop,6,0,0,0.0,0.5,1,0,51,
+put_mug_in_the_coffee_machine_and_switch_on_the_coffee_machine_plans_12-05-2026-16-13-54,put mug in the coffee machine and switch on the coffee machine,15,0,1,1.0,1.0,0,0,47,
+Put_apple_in_fridge_and_switch_off_the_light_plans_12-05-2026-16-13-54,Put apple in fridge and switch off the light,15,0,1,1.0,1.0,0,0,39,
+Put_the_Box_on_the_sofa_and_the_bowl_in_the_box_plans_12-05-2026-16-17-10,Put the Box on the sofa and the bowl in the box,201,1,1,1.0,1.0,1,0,379,
+Put_the_vase_on_the_sofa_plans_12-05-2026-16-18-36,Put the vase on the sofa,209,,,,,,0,53,"真实失败: 存帧线程__file__ NameError(官方代码缺陷), 两轮复现"

@@ -1,0 +1,333 @@
+{
+  "note": "36 任务对齐 SMART-LLM 原文数据集规模与分类（6 elemental / 8 simple / 14 compound / 8 complex，Source: references/papers/txt/2309.10062_SMART-LLM.txt line 710-712），另含 2 个不可行任务（对齐原文 Infeasible Scenarios，line 1000-1012）。subtasks 与 goal_conditions 是人工标注的 ground truth，只在 mock 基线与评估时使用，不进入真 LLM 的 prompt。gt_transitions 为人工标注的最优分工下机器人组切换次数（口径见 README）。",
+  "tasks": [
+    {
+      "id": "T01", "category": "elemental", "gt_transitions": 0,
+      "instruction": "把客厅的杯子拿到厨房",
+      "goal_conditions": [{"subtask": "s1", "condition": "cup@kitchen"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去客厅拿杯子到厨房", "room": "living", "object": "cup", "mass": 0.5, "skills": ["goto", "grab", "put"], "dest_room": "kitchen"}
+      ]
+    },
+    {
+      "id": "T02", "category": "elemental", "gt_transitions": 0,
+      "instruction": "打开卧室的抽屉",
+      "goal_conditions": [{"subtask": "s1", "condition": "drawer:open"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去卧室打开抽屉", "room": "bedroom", "object": "drawer", "mass": 0, "skills": ["goto", "open"]}
+      ]
+    },
+    {
+      "id": "T03", "category": "elemental", "gt_transitions": 0,
+      "instruction": "把厨房的苹果放到餐桌上",
+      "goal_conditions": [{"subtask": "s1", "condition": "apple@dining"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去厨房拿苹果放到餐桌", "room": "kitchen", "object": "apple", "mass": 0.2, "skills": ["goto", "grab", "put"], "dest_room": "dining"}
+      ]
+    },
+    {
+      "id": "T04", "category": "elemental", "gt_transitions": 0,
+      "instruction": "关闭客厅的灯",
+      "goal_conditions": [{"subtask": "s1", "condition": "light:off"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去客厅关灯", "room": "living", "object": "light", "mass": 0, "skills": ["goto", "switch"]}
+      ]
+    },
+    {
+      "id": "T16", "category": "elemental", "gt_transitions": 0,
+      "instruction": "把书房的笔拿到客厅",
+      "goal_conditions": [{"subtask": "s1", "condition": "pen@living"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去书房拿笔到客厅", "room": "study", "object": "pen", "mass": 0.1, "skills": ["goto", "grab", "put"], "dest_room": "living"}
+      ]
+    },
+    {
+      "id": "T17", "category": "elemental", "gt_transitions": 0,
+      "instruction": "打开阳台的门",
+      "goal_conditions": [{"subtask": "s1", "condition": "door:open"}],
+      "subtasks": [
+        {"id": "s1", "desc": "去阳台开门", "room": "balcony", "object": "door", "mass": 0, "skills": ["goto", "open"]}
+      ]
+    },
+    {
+      "id": "T05", "category": "simple", "gt_transitions": 0,
+      "instruction": "把客厅的杯子和书都拿到书房",
+      "goal_conditions": [{"subtask": "s1", "condition": "cup@study"}, {"subtask": "s2", "condition": "book@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "拿杯子到书房", "room": "living", "object": "cup", "mass": 0.5, "skills": ["goto", "grab", "put"], "dest_room": "study"},
+        {"id": "s2", "desc": "拿书到书房", "room": "living", "object": "book", "mass": 1.0, "skills": ["goto", "grab", "put"], "dest_room": "study"}
+      ]
+    },
+    {
+      "id": "T06", "category": "simple", "gt_transitions": 0,
+      "instruction": "把厨房的苹果和香蕉都放到餐桌",
+      "goal_conditions": [{"subtask": "s1", "condition": "apple@dining"}, {"subtask": "s2", "condition": "banana@dining"}],
+      "subtasks": [
+        {"id": "s1", "desc": "拿苹果到餐桌", "room": "kitchen", "object": "apple", "mass": 0.2, "skills": ["goto", "grab", "put"], "dest_room": "dining"},
+        {"id": "s2", "desc": "拿香蕉到餐桌", "room": "kitchen", "object": "banana", "mass": 0.3, "skills": ["goto", "grab", "put"], "dest_room": "dining"}
+      ]
+    },
+    {
+      "id": "T07", "category": "simple", "gt_transitions": 0,
+      "instruction": "打开客厅窗户并关闭客厅灯",
+      "goal_conditions": [{"subtask": "s1", "condition": "window:open"}, {"subtask": "s2", "condition": "light:off"}],
+      "subtasks": [
+        {"id": "s1", "desc": "打开客厅窗户", "room": "living", "object": "window", "mass": 0, "skills": ["goto", "open"]},
+        {"id": "s2", "desc": "关闭客厅灯", "room": "living", "object": "light", "mass": 0, "skills": ["goto", "switch"]}
+      ]
+    },
+    {
+      "id": "T08", "category": "simple", "gt_transitions": 0,
+      "instruction": "把卧室的衣服拿到阳台",
+      "goal_conditions": [{"subtask": "s1", "condition": "clothes@balcony"}],
+      "subtasks": [
+        {"id": "s1", "desc": "拿衣服到阳台", "room": "bedroom", "object": "clothes", "mass": 0.8, "skills": ["goto", "grab", "put"], "dest_room": "balcony"}
+      ]
+    },
+    {
+      "id": "T12", "category": "simple", "gt_transitions": 0,
+      "instruction": "清理餐桌：把盘子和杯子放回厨房",
+      "goal_conditions": [{"subtask": "s1", "condition": "plate@kitchen"}, {"subtask": "s2", "condition": "cup@kitchen"}],
+      "subtasks": [
+        {"id": "s1", "desc": "盘子放回厨房", "room": "dining", "object": "plate", "mass": 0.6, "skills": ["goto", "grab", "put"], "dest_room": "kitchen"},
+        {"id": "s2", "desc": "杯子放回厨房", "room": "dining", "object": "cup", "mass": 0.5, "skills": ["goto", "grab", "put"], "dest_room": "kitchen"}
+      ]
+    },
+    {
+      "id": "T18", "category": "simple", "gt_transitions": 0,
+      "instruction": "把客厅的三个靠垫都拿到卧室",
+      "goal_conditions": [{"subtask": "s1", "condition": "cushion_1@bedroom"}, {"subtask": "s2", "condition": "cushion_2@bedroom"}, {"subtask": "s3", "condition": "cushion_3@bedroom"}],
+      "subtasks": [
+        {"id": "s1", "desc": "拿靠垫一到卧室", "room": "living", "object": "cushion_1", "mass": 0.4, "skills": ["goto", "grab", "put"], "dest_room": "bedroom"},
+        {"id": "s2", "desc": "拿靠垫二到卧室", "room": "living", "object": "cushion_2", "mass": 0.4, "skills": ["goto", "grab", "put"], "dest_room": "bedroom"},
+        {"id": "s3", "desc": "拿靠垫三到卧室", "room": "living", "object": "cushion_3", "mass": 0.4, "skills": ["goto", "grab", "put"], "dest_room": "bedroom"}
+      ]
+    },
+    {
+      "id": "T19", "category": "simple", "gt_transitions": 0,
+      "instruction": "清理厨房台面：把碗和筷子放进橱柜",
+      "goal_conditions": [{"subtask": "s1", "condition": "bowl@cabinet"}, {"subtask": "s2", "condition": "chopsticks@cabinet"}],
+      "subtasks": [
+        {"id": "s1", "desc": "把碗放进橱柜", "room": "kitchen", "object": "bowl", "mass": 0.5, "skills": ["goto", "grab", "put"], "dest_room": "kitchen"},
+        {"id": "s2", "desc": "把筷子放进橱柜", "room": "kitchen", "object": "chopsticks", "mass": 0.1, "skills": ["goto", "grab", "put"], "dest_room": "kitchen"}
+      ]
+    },
+    {
+      "id": "T20", "category": "simple", "gt_transitions": 0,
+      "instruction": "卧室整理：关灯、关窗、拉窗帘",
+      "goal_conditions": [{"subtask": "s1", "condition": "light:off"}, {"subtask": "s2", "condition": "window:closed"}, {"subtask": "s3", "condition": "curtain:closed"}],
+      "subtasks": [
+        {"id": "s1", "desc": "关卧室灯", "room": "bedroom", "object": "light", "mass": 0, "skills": ["goto", "switch"]},
+        {"id": "s2", "desc": "关卧室窗", "room": "bedroom", "object": "window", "mass": 0, "skills": ["goto", "close"]},
+        {"id": "s3", "desc": "拉上窗帘", "room": "bedroom", "object": "curtain", "mass": 0, "skills": ["goto", "close"]}
+      ]
+    },
+    {
+      "id": "T09", "category": "compound", "gt_transitions": 0,
+      "instruction": "把客厅 5 公斤的箱子搬到书房",
+      "goal_conditions": [{"subtask": "s1", "condition": "box_5kg@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬运 5kg 箱子到书房", "room": "living", "object": "box_5kg", "mass": 5.0, "skills": ["goto", "grab", "put"], "dest_room": "study"}
+      ]
+    },
+    {
+      "id": "T10", "category": "compound", "gt_transitions": 0,
+      "instruction": "把厨房高处的盘子拿下来放到餐桌",
+      "goal_conditions": [{"subtask": "s1", "condition": "plate_high@dining"}],
+      "subtasks": [
+        {"id": "s1", "desc": "取高处盘子放餐桌", "room": "kitchen", "object": "plate_high", "mass": 0.6, "high": true, "skills": ["grab", "put"], "dest_room": "dining"}
+      ]
+    },
+    {
+      "id": "T11", "category": "compound", "gt_transitions": 1,
+      "instruction": "把客厅的杯子转运到阳台高处的架子上",
+      "goal_conditions": [{"subtask": "s1", "condition": "cup@living_transfer"}, {"subtask": "s2", "condition": "cup@shelf"}],
+      "subtasks": [
+        {"id": "s1", "desc": "把杯子拿到客厅转运点", "room": "living", "object": "cup", "mass": 0.5, "skills": ["goto", "grab", "put"], "dest_room": "living"},
+        {"id": "s2", "desc": "无人机把杯子送上阳台高处架子", "room": "living", "object": "cup", "mass": 0.5, "high": true, "skills": ["goto", "grab", "put"], "dest_room": "balcony", "depends_on": ["s1"]}
+      ]
+    },
+    {
+      "id": "T13", "category": "compound", "gt_transitions": 2,
+      "instruction": "把客厅的苹果送到餐厅桌上，需要抓取、越层和精密摆放三种能力接力",
+      "goal_conditions": [{"subtask": "s1", "condition": "apple@living_hold"}, {"subtask": "s2", "condition": "apple@dining"}, {"subtask": "s3", "condition": "apple@table"}],
+      "subtasks": [
+        {"id": "s1", "desc": "狗抓取苹果", "room": "living", "object": "apple", "mass": 0.2, "skills": ["goto", "grab"], "dest_room": "living"},
+        {"id": "s2", "desc": "无人机越层转运到餐厅", "room": "living", "object": "apple", "mass": 0.2, "high": true, "skills": ["goto", "grab", "put"], "dest_room": "dining", "depends_on": ["s1"]},
+        {"id": "s3", "desc": "机械臂精密摆放上桌", "room": "dining", "object": "apple", "mass": 0.2, "skills": ["precision_place"], "dest_room": "dining", "depends_on": ["s2"]}
+      ]
+    },
+    {
+      "id": "T15", "category": "compound", "gt_transitions": 0,
+      "instruction": "把 8 公斤箱子从客厅搬到餐厅并放进餐边柜",
+      "goal_conditions": [{"subtask": "s1", "condition": "box_8kg@dining"}, {"subtask": "s2", "condition": "cabinet:open"}, {"subtask": "s3", "condition": "box_8kg@cabinet"}],
+      "subtasks": [
+        {"id": "s1", "desc": "强载狗搬箱子到餐厅", "room": "living", "object": "box_8kg", "mass": 8.0, "skills": ["goto", "grab", "put"], "dest_room": "dining"},
+        {"id": "s2", "desc": "打开餐厅餐边柜", "room": "dining", "object": "cabinet", "mass": 0, "skills": ["open"], "dest_room": "dining"},
+        {"id": "s3", "desc": "把箱子放进柜子", "room": "dining", "object": "box_8kg", "mass": 8.0, "skills": ["put"], "dest_room": "dining", "depends_on": ["s1", "s2"]}
+      ]
+    },
+    {
+      "id": "T22", "category": "compound", "gt_transitions": 0,
+      "instruction": "把 3 公斤的微波炉从厨房搬到客厅",
+      "goal_conditions": [{"subtask": "s1", "condition": "microwave@living"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬微波炉到客厅", "room": "kitchen", "object": "microwave", "mass": 3.0, "skills": ["goto", "grab", "put"], "dest_room": "living"}
+      ]
+    },
+    {
+      "id": "T23", "category": "compound", "gt_transitions": 0,
+      "instruction": "把客厅柜顶的花瓶拿到书房",
+      "goal_conditions": [{"subtask": "s1", "condition": "vase@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "取柜顶花瓶到书房", "room": "living", "object": "vase", "mass": 0.8, "high": true, "skills": ["grab", "put"], "dest_room": "study"}
+      ]
+    },
+    {
+      "id": "T24", "category": "compound", "gt_transitions": 0,
+      "instruction": "把 6 公斤哑铃从卧室搬到阳台",
+      "goal_conditions": [{"subtask": "s1", "condition": "dumbbell@balcony"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬哑铃到阳台", "room": "bedroom", "object": "dumbbell", "mass": 6.0, "skills": ["goto", "grab", "put"], "dest_room": "balcony"}
+      ]
+    },
+    {
+      "id": "T25", "category": "compound", "gt_transitions": 0,
+      "instruction": "餐厅摆台：机械臂把三副碗筷摆上餐桌",
+      "goal_conditions": [{"subtask": "s1", "condition": "bowl_set_1@table"}, {"subtask": "s2", "condition": "bowl_set_2@table"}, {"subtask": "s3", "condition": "bowl_set_3@table"}],
+      "subtasks": [
+        {"id": "s1", "desc": "摆第一副碗筷", "room": "dining", "object": "bowl_set_1", "mass": 0.3, "skills": ["precision_place"], "dest_room": "dining"},
+        {"id": "s2", "desc": "摆第二副碗筷", "room": "dining", "object": "bowl_set_2", "mass": 0.3, "skills": ["precision_place"], "dest_room": "dining"},
+        {"id": "s3", "desc": "摆第三副碗筷", "room": "dining", "object": "bowl_set_3", "mass": 0.3, "skills": ["precision_place"], "dest_room": "dining"}
+      ]
+    },
+    {
+      "id": "T26", "category": "compound", "gt_transitions": 0,
+      "instruction": "把书架高层的书取下来放到书桌",
+      "goal_conditions": [{"subtask": "s1", "condition": "book_shelf@desk"}],
+      "subtasks": [
+        {"id": "s1", "desc": "取高层书放书桌", "room": "study", "object": "book_shelf", "mass": 0.5, "high": true, "skills": ["grab", "put"], "dest_room": "study"}
+      ]
+    },
+    {
+      "id": "T27", "category": "compound", "gt_transitions": 0,
+      "instruction": "把 4 公斤猫砂盆从阳台搬到卧室",
+      "goal_conditions": [{"subtask": "s1", "condition": "litter_box@bedroom"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬猫砂盆到卧室", "room": "balcony", "object": "litter_box", "mass": 4.0, "skills": ["goto", "grab", "put"], "dest_room": "bedroom"}
+      ]
+    },
+    {
+      "id": "T28", "category": "compound", "gt_transitions": 0,
+      "instruction": "把客厅吊灯旁高处的相框取下来放到茶几上",
+      "goal_conditions": [{"subtask": "s1", "condition": "photo_frame@table"}],
+      "subtasks": [
+        {"id": "s1", "desc": "取高处相框放茶几", "room": "living", "object": "photo_frame", "mass": 0.4, "high": true, "skills": ["grab", "put"], "dest_room": "living"}
+      ]
+    },
+    {
+      "id": "T29", "category": "compound", "gt_transitions": 0,
+      "instruction": "把 2.5 公斤电饭煲从厨房搬到餐厅",
+      "goal_conditions": [{"subtask": "s1", "condition": "rice_cooker@dining"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬电饭煲到餐厅", "room": "kitchen", "object": "rice_cooker", "mass": 2.5, "skills": ["goto", "grab", "put"], "dest_room": "dining"}
+      ]
+    },
+    {
+      "id": "T30", "category": "compound", "gt_transitions": 0,
+      "instruction": "把两盆绿植从客厅搬到阳台，其中大盆 5 公斤",
+      "goal_conditions": [{"subtask": "s1", "condition": "plant_small@balcony"}, {"subtask": "s2", "condition": "plant_big@balcony"}],
+      "subtasks": [
+        {"id": "s1", "desc": "搬小盆绿植到阳台", "room": "living", "object": "plant_small", "mass": 1.5, "skills": ["goto", "grab", "put"], "dest_room": "balcony"},
+        {"id": "s2", "desc": "搬 5kg 大盆绿植到阳台", "room": "living", "object": "plant_big", "mass": 5.0, "skills": ["goto", "grab", "put"], "dest_room": "balcony"}
+      ]
+    },
+    {
+      "id": "T14", "category": "complex", "gt_transitions": 1,
+      "instruction": "厨房大扫除：关灯、三件物品归位，最后两台机器人合力把 9 公斤冰箱推车推回角落",
+      "goal_conditions": [{"subtask": "s1", "condition": "light:off"}, {"subtask": "s2", "condition": "apple:in_place"}, {"subtask": "s3", "condition": "plate:in_place"}, {"subtask": "s4", "condition": "cup:in_place"}, {"subtask": "s5", "condition": "cart@corner"}],
+      "subtasks": [
+        {"id": "s1", "desc": "关厨房灯", "room": "kitchen", "object": "light", "mass": 0, "skills": ["switch"], "dest_room": "kitchen"},
+        {"id": "s2", "desc": "苹果归位", "room": "kitchen", "object": "apple", "mass": 0.2, "skills": ["grab", "put"], "dest_room": "kitchen"},
+        {"id": "s3", "desc": "盘子归位", "room": "kitchen", "object": "plate", "mass": 0.6, "skills": ["grab", "put"], "dest_room": "kitchen"},
+        {"id": "s4", "desc": "杯子归位", "room": "kitchen", "object": "cup", "mass": 0.5, "skills": ["grab", "put"], "dest_room": "kitchen"},
+        {"id": "s5", "desc": "两台机器人合力推 9kg 冰箱推车回角落", "room": "kitchen", "object": "cart", "mass": 9.0, "skills": ["grab", "put"], "dest_room": "kitchen", "coop": 2, "bulky": true, "depends_on": ["s1", "s2", "s3", "s4"]}
+      ]
+    },
+    {
+      "id": "T31", "category": "complex", "gt_transitions": 0,
+      "instruction": "两台机器人合力把双人沙发从客厅抬到书房",
+      "goal_conditions": [{"subtask": "s1", "condition": "sofa@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力抬沙发到书房", "room": "living", "object": "sofa", "mass": 8.0, "skills": ["goto", "grab", "put"], "dest_room": "study", "coop": 2, "bulky": true}
+      ]
+    },
+    {
+      "id": "T32", "category": "complex", "gt_transitions": 0,
+      "instruction": "两台机器人合力把大餐桌从餐厅抬到客厅",
+      "goal_conditions": [{"subtask": "s1", "condition": "dining_table@living"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力抬餐桌到客厅", "room": "dining", "object": "dining_table", "mass": 7.0, "skills": ["goto", "grab", "put"], "dest_room": "living", "coop": 2, "bulky": true}
+      ]
+    },
+    {
+      "id": "T33", "category": "complex", "gt_transitions": 0,
+      "instruction": "把 3 公斤箱子搬到阳台高处储物架：需要地面载重与空中高处的组合能力",
+      "goal_conditions": [{"subtask": "s1", "condition": "box_3kg@shelf"}],
+      "subtasks": [
+        {"id": "s1", "desc": "狗与地面组抬箱、无人机引领上高处架子", "room": "living", "object": "box_3kg", "mass": 3.0, "high": true, "skills": ["goto", "grab", "put"], "dest_room": "balcony", "coop": 2}
+      ]
+    },
+    {
+      "id": "T34", "category": "complex", "gt_transitions": 0,
+      "instruction": "两台机器人合力把 5 公斤箱子从客厅经餐厅接力抬到书房",
+      "goal_conditions": [{"subtask": "s1", "condition": "box@dining"}, {"subtask": "s2", "condition": "box@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力抬箱子到餐厅", "room": "living", "object": "box", "mass": 5.0, "skills": ["goto", "grab", "put"], "dest_room": "dining", "coop": 2, "bulky": true},
+        {"id": "s2", "desc": "合力抬箱子到书房", "room": "dining", "object": "box", "mass": 5.0, "skills": ["goto", "grab", "put"], "dest_room": "study", "coop": 2, "bulky": true, "depends_on": ["s1"]}
+      ]
+    },
+    {
+      "id": "T35", "category": "complex", "gt_transitions": 0,
+      "instruction": "两台机器人合力把 10 公斤操作台从厨房抬到餐厅",
+      "goal_conditions": [{"subtask": "s1", "condition": "counter@dining"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力抬操作台到餐厅", "room": "kitchen", "object": "counter", "mass": 10.0, "skills": ["goto", "grab", "put"], "dest_room": "dining", "coop": 2, "bulky": true}
+      ]
+    },
+    {
+      "id": "T36", "category": "complex", "gt_transitions": 1,
+      "instruction": "把 7 公斤箱子从客厅搬到书房并放上高处货架",
+      "goal_conditions": [{"subtask": "s1", "condition": "box_7kg@study"}, {"subtask": "s2", "condition": "box_7kg@shelf"}],
+      "subtasks": [
+        {"id": "s1", "desc": "强载狗搬箱子到书房", "room": "living", "object": "box_7kg", "mass": 7.0, "skills": ["goto", "grab", "put"], "dest_room": "study"},
+        {"id": "s2", "desc": "强载狗与无人机协作放上高处货架", "room": "study", "object": "box_7kg", "mass": 7.0, "high": true, "skills": ["put"], "dest_room": "study", "coop": 2, "depends_on": ["s1"]}
+      ]
+    },
+    {
+      "id": "T37", "category": "complex", "gt_transitions": 1,
+      "instruction": "两台机器人合力把 9 公斤钢琴从客厅抬到书房，再把 3 公斤琴凳搬过去",
+      "goal_conditions": [{"subtask": "s1", "condition": "piano@study"}, {"subtask": "s2", "condition": "piano_stool@study"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力抬钢琴到书房", "room": "living", "object": "piano", "mass": 9.0, "skills": ["goto", "grab", "put"], "dest_room": "study", "coop": 2, "bulky": true},
+        {"id": "s2", "desc": "搬琴凳到书房", "room": "living", "object": "piano_stool", "mass": 3.0, "skills": ["goto", "grab", "put"], "dest_room": "study"}
+      ]
+    },
+    {
+      "id": "X01", "category": "infeasible", "infeasible": true, "gt_transitions": 0,
+      "instruction": "把 20 公斤洗衣机从客厅搬到阳台",
+      "goal_conditions": [{"subtask": "s1", "condition": "washer@balcony"}],
+      "subtasks": [
+        {"id": "s1", "desc": "合力搬 20kg 洗衣机到阳台", "room": "living", "object": "washer", "mass": 20.0, "skills": ["goto", "grab", "put"], "dest_room": "balcony", "coop": 2, "bulky": true}
+      ]
+    },
+    {
+      "id": "X02", "category": "infeasible", "infeasible": true, "gt_transitions": 0,
+      "instruction": "把碗洗干净放进橱柜",
+      "goal_conditions": [{"subtask": "s1", "condition": "bowl:washed"}],
+      "subtasks": [
+        {"id": "s1", "desc": "洗碗并放进橱柜", "room": "kitchen", "object": "bowl", "mass": 0.5, "skills": ["wash"], "dest_room": "kitchen"}
+      ]
+    }
+  ]
+}
