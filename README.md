@@ -1,4 +1,5 @@
 # Project_Display
+各项目README内含完整的实验设置、结果、口径边界与复现命令。
 | 项目 | 一句话 | 状态 |
 |---|---|---|
 | [comm-degraded-mrta](comm-degraded-mrta/) | 通信退化下的多机器人任务分配：官方基准复现 + LLM 分配器 + Oracle 开环基线 | 图表 + 数据 |
