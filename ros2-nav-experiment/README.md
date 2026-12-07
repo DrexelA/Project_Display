@@ -12,6 +12,34 @@ AMCL（自适应蒙特卡洛定位）是 ROS2 Nav2 导航栈的默认定位模�
 
 ![AMCL 定位链路](screenshots/amcl-nav-rviz-hd.png)
 
+## 运行链路证据
+
+全栈运行时的关键节点截图，按数据流向排列（Gazebo 传感器桥接 → Point-LIO 建图 → AMCL 定位 → Nav2 激活）：
+
+![Gazebo 传感器桥接](screenshots/gazebo-sensor-bridge-log.jpg)
+
+*ros_gz_bridge 创建 mid360 点云/IMU、rplidar A2 扫描、工业相机图像的 GZ→ROS 桥接*
+
+![Point-LIO 建图与 AMCL 初始化](screenshots/pointlio-mapping-amcl-init.jpg)
+
+*Point-LIO IMU 初始化完成，加载 583×324 先验地图，AMCL 创建激光对象*
+
+![AMCL 位姿话题](screenshots/amcl-pose-topic-echo.png)
+
+*`/red_standard_robot1/amcl_pose` 话题验证（frame: map）；FastDDS 需 `UDPv4` 传输规避 SHM 残留导致的收数失败*
+
+![Nav2 全局代价地图](screenshots/nav2-global-costmap-active.jpg)
+
+*Navigation 2 与 Localization 双 active，全局代价地图与膨胀层完整渲染*
+
+![局部代价地图与点云](screenshots/costmap-inflation-pointcloud.png)
+
+*局部代价地图膨胀层与实时障碍点云*
+
+![rmuc2025 场地全景](screenshots/gazebo-rmuc2025-field-overview.jpg)
+
+*Gazebo rmuc2025 场地全景，red_standard_robot1 标准机器人*
+
 ## 实验设置
 
 测量流程（[`code/amcl_tolerance_test.py`](code/amcl_tolerance_test.py)）：
